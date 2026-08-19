@@ -26,27 +26,36 @@ public class UserServiceImpl : IUserService
         return users.Select(MapToDto);
     }
 
-    public async Task<UserDto> CreateAsync(CreateUserDto dto, CancellationToken cancellationToken = default)
+    public async Task<UserDto> CreateAsync(CreateUserDto request, CancellationToken cancellationToken = default)
     {
-        var existingUser = await _userRepository.GetByEmailAsync(dto.Email, cancellationToken);
+        var existingUser = await _userRepository.GetByEmailAsync(request.Email, cancellationToken);
         if (existingUser is not null)
         {
-            throw new InvalidOperationException("User with this email already exists.");
+            throw new InvalidOperationException($"User with email '{request.Email}' already exists.");
         }
 
-        var user = new User(dto.FirstName, dto.LastName, dto.Email);
+        var user = new User(request.FirstName, request.LastName, request.Email);
         await _userRepository.AddAsync(user, cancellationToken);
 
         return MapToDto(user);
     }
 
-    public async Task<bool> UpdateAsync(Guid id, UpdateUserDto dto, CancellationToken cancellationToken = default)
+    public async Task<bool> UpdateAsync(Guid id, UpdateUserDto request, CancellationToken cancellationToken = default)
     {
         var user = await _userRepository.GetByIdAsync(id, cancellationToken);
         if (user is null) return false;
 
-        user.UpdateProfile(dto.FirstName, dto.LastName);
+        user.UpdateProfile(request.FirstName, request.LastName);
         await _userRepository.UpdateAsync(user, cancellationToken);
+        return true;
+    }
+
+    public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        var user = await _userRepository.GetByIdAsync(id, cancellationToken);
+        if (user is null) return false;
+
+        await _userRepository.DeleteAsync(id, cancellationToken);
         return true;
     }
 
