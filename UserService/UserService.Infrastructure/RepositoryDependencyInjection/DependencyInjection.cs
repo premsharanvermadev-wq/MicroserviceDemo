@@ -1,9 +1,12 @@
-﻿namespace UserService.Infrastructure.DependencyInjectionServices;
+﻿namespace UserService.Infrastructure.RepositoryDependencyInjection;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using userservice.infrastructure.persistence;
+using UserService.Application.Interfaces;
+using UserService.Domain.Interfaces;
+using UserService.Infrastructure.Persistence.Repositories;
 
 public static class DependencyInjection
 {
@@ -19,7 +22,7 @@ public static class DependencyInjection
                     maxRetryDelay: TimeSpan.FromSeconds(10),
                     errorCodesToAdd: null);
             }));
-
+        services.AddScoped<IUserRepository, UserRepository>();
         return services;
     }
 }
