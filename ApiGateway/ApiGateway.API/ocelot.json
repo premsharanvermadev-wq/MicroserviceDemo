@@ -5,8 +5,8 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5001
+          "Host": "delivery-service",
+          "Port": 8080
         }
       ],
       "UpstreamPathTemplate": "/delivery-service/{everything}",
@@ -17,8 +17,8 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5002
+          "Host": "inventory-service",
+          "Port": 8080
         }
       ],
       "UpstreamPathTemplate": "/inventory-service/{everything}",
@@ -29,8 +29,8 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5003
+          "Host": "order-service",
+          "Port": 8080
         }
       ],
       "UpstreamPathTemplate": "/order-service/{everything}",
@@ -41,8 +41,8 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5004
+          "Host": "payment-service",
+          "Port": 8080
         }
       ],
       "UpstreamPathTemplate": "/payment-service/{everything}",
@@ -53,8 +53,8 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5005
+          "Host": "product-service",
+          "Port": 8080
         }
       ],
       "UpstreamPathTemplate": "/product-service/{everything}",
@@ -65,8 +65,8 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5006
+          "Host": "user-service",
+          "Port": 8080
         }
       ],
       "UpstreamPathTemplate": "/user-service/{everything}",
@@ -77,8 +77,8 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5007
+          "Host": "notification-service",
+          "Port": 8080
         }
       ],
       "UpstreamPathTemplate": "/notification-service/{everything}",
